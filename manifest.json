@@ -1,6 +1,6 @@
 {
-  "name": "ذكيّك AI | THAKIYAK AI",
-  "short_name": "ذكيّك AI",
+  "name": "منارة AI | MANARA AI",
+  "short_name": "منارة AI",
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
@@ -13,7 +13,7 @@
   ],
   "background_color": "#f5f7f6",
   "theme_color": "#075c4d",
-  "description": "ذكيّك AI يساعدك على اختيار المنتج الأنسب لاحتياجك وميزانيتك.",
+  "description": "منارة AI يساعدك على اختيار المنتج الأنسب لاحتياجك وميزانيتك.",
   "icons": [
     {
       "src": "./app-icon.svg",
