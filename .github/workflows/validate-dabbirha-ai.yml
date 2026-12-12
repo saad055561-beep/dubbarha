@@ -1,0 +1,40 @@
+name: Validate Dabbirha AI
+
+on:
+  push:
+    branches:
+      - develop/dabbirha-ai
+  pull_request:
+    branches:
+      - develop/dabbirha-ai
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check affiliate-config.js
+          node --check catalog.js
+          node --check catalog-live.js
+          node --check smart-engine.js
+          node --check smart-ui.js
+          node --check pwa.js
+          node --check service-worker.js
+          node --check backend/worker.js
+      - name: Validate JSON files
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+      - name: Check required secret is not committed
+        run: |
+          if grep -R --exclude-dir=.git -nE 'sk-[A-Za-z0-9_-]{20,}' .; then
+            echo "Possible API key found in repository files."
+            exit 1
+          fi
