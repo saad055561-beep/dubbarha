@@ -49,10 +49,11 @@ export default {
     if (!env.OPENAI_API_KEY) return json({ error: "AI service is not configured" }, 503, headers);
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (limited(ip)) return json({ error: "Too many requests. Please wait a few minutes." }, 429, headers);
-    const length = Number(request.headers.get("Content-Length") || 0);
-    if (length > MAX_BODY) return json({ error: "Request too large" }, 413, headers);
+    let rawBody;
+    try { rawBody = await request.text(); } catch { return json({ error: "Invalid request body" }, 400, headers); }
+    if (rawBody.length > MAX_BODY) return json({ error: "Request too large" }, 413, headers);
     let body;
-    try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, headers); }
+    try { body = JSON.parse(rawBody); } catch { return json({ error: "Invalid JSON" }, 400, headers); }
     const query = String(body.query || "").trim().slice(0, MAX_QUERY);
     if (!query) return json({ error: "اكتب طلبك أولاً." }, 400, headers);
     const products = Array.isArray(body.products) ? body.products.slice(0, 30) : [];
