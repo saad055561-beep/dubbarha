@@ -15,7 +15,7 @@ window.DabbarhaSmart={
   const explicit=s.match(/(?:بميزانيه|ميزانيتي|ميزانيه|حدي|حدود|حد اقصى|ما يتعدى|لا يتعدى|اقل من|تحت|في حدود|حدودها)\s*(\d[\d,]*)/);
   if(explicit)return Number(explicit[1].replace(/,/g,''));
   // صيغة "جوال/لابتوب ... بـ 1500" أو "1500 ريال".
-  const currency=s.match(/(\d[\d,]*)\s*(?:ريال|ر\.س|sar)\b/);
+  const currency=s.match(/(\d[\d,]*)\s*(?:ريال|ر\.س|sar)/);
   if(currency)return Number(currency[1].replace(/,/g,''));
   const by=s.match(/(?:ب|بـ)\s*(\d[\d,]*)\b/);
   if(by)return Number(by[1].replace(/,/g,''));
