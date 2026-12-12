@@ -1,1 +1,2 @@
-// ضع عنوان Cloudflare Worker بعد نشره. لا تضع مفتاح OpenAI هنا.\nwindow.DABBIRHA_AI_ENDPOINT = '';\n
+// ضع عنوان Cloudflare Worker بعد نشره. لا تضع مفتاح OpenAI هنا.
+window.DABBIRHA_AI_ENDPOINT = '';
