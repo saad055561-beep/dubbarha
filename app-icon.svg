@@ -5,7 +5,7 @@
 </defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
 <circle cx="256" cy="250" r="158" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="12"/>
-<text x="256" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="285" font-weight="700" fill="#fff">ذ</text>
+<text x="256" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="285" font-weight="700" fill="#fff">م</text>
 <path d="M373 104l10 27 27 10-27 10-10 27-10-27-27-10 27-10z" fill="url(#accent)"/>
 <circle cx="126" cy="135" r="10" fill="#a9fff0"/>
 <path d="M130 385l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#17bfa6"/>
