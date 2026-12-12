@@ -1,6 +1,6 @@
 name = "dabbirha-ai-api"
 main = "worker.js"
-compatibility_date = "2025-03-01"
+compatibility_date = "2026-12-12"
 
 [vars]
 ALLOWED_ORIGIN = "https://saad055561-beep.github.io"
