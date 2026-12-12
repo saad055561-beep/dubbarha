@@ -27,6 +27,8 @@ export default async (request) => {
     });
   }
 
+  const history = Array.isArray(body.history) ? body.history.slice(-6).filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string").map(m => ({ role: m.role, content: m.content.slice(0, 700) })) : [];
+
   const products = Array.isArray(body.products) ? body.products.slice(0, 18).map((p) => ({
     name: String(p.name || "").slice(0, 120),
     category: String(p.category || "").slice(0, 40),
