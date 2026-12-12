@@ -1,5 +1,5 @@
-const CACHE_NAME='dabbirha-ai-v2';
-const APP_SHELL=['./','./index.html','./manifest.json','./app-icon.svg','./affiliate-config.js','./catalog.js','./catalog-live.js','./smart-engine.js','./smart-ui.js','./pwa.js','./stores.html'];
+const CACHE_NAME='dabbirha-ai-v3';
+const APP_SHELL=['./','./index.html','./manifest.json','./app-icon.svg','./affiliate-config.js','./catalog.js','./catalog-live.js','./smart-engine.js','./smart-ui.js','./ai-config.js','./pwa.js','./stores.html'];
 const LIVE_SCRIPTS=['affiliate-config.js','catalog.js','catalog-live.js','smart-engine.js','smart-ui.js'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
