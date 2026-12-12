@@ -9,7 +9,7 @@ window.DabbarhaSmart={
   const s=this.normalize(t), nums=this.numbers(s);
   if(!nums.length)return null;
   // إذا ذكر المستخدم نطاقاً، نعتمد الحد الأعلى حتى لا نستبعد الخيارات المناسبة.
-  const range=s.match(/(?:من\s*)?(\d[\d,]*)\s*(?:الى|إلى|حتى|[-–])\s*(\d[\d,]*)/);
+  const range=s.match(/(?:من\s*)?(\d[\d,]*)\s*(?:الى|الي|حتى|[-–])\s*(\d[\d,]*)/);
   if(range)return Math.max(Number(range[1].replace(/,/g,'')),Number(range[2].replace(/,/g,'')));
   // نعطي الأولوية للرقم المرتبط صراحةً بالميزانية أو الحد الأعلى.
   const explicit=s.match(/(?:بميزانيه|ميزانيتي|ميزانيه|حدي|حدود|حد اقصى|ما يتعدى|لا يتعدى|اقل من|تحت|في حدود|حدودها)\s*(\d[\d,]*)/);
