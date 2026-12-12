@@ -85,7 +85,7 @@ function runSmart(){
   list.innerHTML=summary+compare+top.map(p=>{
    const role=p.name===best.name?'🏆 الأفضل لك':p.name===value.name?'💰 الأفضل قيمة':p.name===cheapest.name?'🪙 الأرخص':'⭐ خيار مناسب';
    const reason=result.intents.length?'طابقنا طلبك مع: '+result.intents.map(x=>labels[x]||x).join('، '):'اخترناه حسب السعر والتقييم والملاءمة';
-   const sourceNote=p.priceSource?' • سعر مرصود من '+p.priceSource:' • سعر استرشادي';
+   const sourceNote=p.priceCheckedAt?' • سعر مرصود من '+(p.priceSource||'المتجر')+' بتاريخ '+p.priceCheckedAt:' • سعر استرشادي غير متحقق حديثًا';
    return '<div class="product"><button class="save" onclick="save('+JSON.stringify(p.name)+')">'+(sv.includes(p.name)?'❤️':'♡')+'</button><span class="tag">'+role+'</span><h3>'+p.name+'</h3><div class="price">'+p.price.toLocaleString()+' ريال</div><div class="meta">⭐ '+p.rating+' • درجة الملاءمة '+p._score+sourceNote+'</div><div class="why">'+reason+(p.price<=budget?' • ضمن الميزانية':' • أعلى من الميزانية')+'</div><div class="stores">'+storeLink('amazon',p.name)+storeLink('noon',p.name)+'</div></div>';
   }).join('');
   addShareButton(list);
