@@ -68,7 +68,7 @@ function runSmart(){
   if(!raw||!window.DabbarhaSmart)return fallback();
   const category=((typeof prefs!=='undefined'&&prefs.category)||inferCategory(raw));
   const result=DabbarhaSmart.recommend(products,raw,category);
-  const source=products.filter(p=>!category||p.category===category).map(p=>({...p,_score:DabbarhaSmart.score(p,result.budget,result.intents||[])}));
+  const source=products.filter(p=>!category||p.category===category).map(p=>({...p,_score:DabbarhaSmart.score(p,result.budget,result.intents||[]),_reason:DabbarhaSmart.explain(p,result.budget,result.intents||[])}));
   if(!source.length)return fallback();
   source.sort((a,b)=>b._score-a._score||a.price-b.price);
   const best=source[0],cheapest=source.slice().sort((a,b)=>a.price-b.price)[0];
@@ -79,12 +79,12 @@ function runSmart(){
   const top=chosen.slice(0,3),sv=typeof saved==='function'?saved():[],info=document.getElementById('info'),list=document.getElementById('list');
   if(!list||!top.length)return fallback();
   const budget=result.budget||((typeof prefs!=='undefined'&&prefs.budget)||2000);
-  if(info)info.textContent='ميزانيتك: '+budget.toLocaleString()+' ريال • تحليل ذكي حسب الاستخدام والقيمة والتقييم';
-  const summary='<div class="why"><b>🏆 الأفضل لك:</b> '+best.name+'<br><b>💰 الأفضل قيمة:</b> '+value.name+'<br><b>🪙 الأرخص:</b> '+cheapest.name+'</div>';
+  if(info)info.textContent='ميزانيتك: '+budget.toLocaleString()+' ريال • ترتيب حسب طلبك والاستخدام والسعر والتقييم';
+  const summary='<div class="why"><b>🏆 الأنسب لطلبك:</b> '+best.name+'<br><b>💰 أفضل قيمة تقديرية:</b> '+value.name+'<br><b>🪙 الأقل سعرًا:</b> '+cheapest.name+'<p style="margin:9px 0 0;color:#665500">تنبيه: الأسعار استرشادية من الكتالوج وليست فحصًا مباشرًا لسعر المتجر الآن.</p></div>';
   const compare='<div class="why" style="margin:14px 0 16px"><b style="font-size:17px">⚖️ مقارنة سريعة</b><div style="overflow-x:auto;margin-top:9px"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:right"><tr><th style="padding:8px;border-bottom:1px solid #ddd">المنتج</th><th style="padding:8px;border-bottom:1px solid #ddd">السعر</th><th style="padding:8px;border-bottom:1px solid #ddd">التقييم</th><th style="padding:8px;border-bottom:1px solid #ddd">الملاءمة</th></tr>'+top.map(p=>'<tr><td style="padding:8px;border-bottom:1px solid #eee">'+p.name+'</td><td style="padding:8px;border-bottom:1px solid #eee">'+p.price.toLocaleString()+' ر.س</td><td style="padding:8px;border-bottom:1px solid #eee">⭐ '+p.rating+'</td><td style="padding:8px;border-bottom:1px solid #eee">'+p._score+'</td></tr>').join('')+'</table></div><div style="margin-top:8px">💡 الأرخص: '+cheapest.name+' • الأعلى ملاءمة: '+best.name+'</div></div>';
   list.innerHTML=summary+compare+top.map(p=>{
    const role=p.name===best.name?'🏆 الأفضل لك':p.name===value.name?'💰 الأفضل قيمة':p.name===cheapest.name?'🪙 الأرخص':'⭐ خيار مناسب';
-   const reason=result.intents.length?'طابقنا طلبك مع: '+result.intents.map(x=>labels[x]||x).join('، '):'اخترناه حسب السعر والتقييم والملاءمة';
+   const reason=p._reason|| (result.intents.length?'طابقنا طلبك مع: '+result.intents.map(x=>labels[x]||x).join('، '):'اخترناه حسب السعر والتقييم والملاءمة');
    const sourceNote=p.priceCheckedAt?' • سعر مرصود من '+(p.priceSource||'المتجر')+' بتاريخ '+p.priceCheckedAt:' • سعر استرشادي غير متحقق حديثًا';
    return '<div class="product"><button class="save" onclick="save('+JSON.stringify(p.name)+')">'+(sv.includes(p.name)?'❤️':'♡')+'</button><span class="tag">'+role+'</span><h3>'+p.name+'</h3><div class="price">'+p.price.toLocaleString()+' ريال</div><div class="meta">⭐ '+p.rating+' • درجة الملاءمة '+p._score+sourceNote+'</div><div class="why">'+reason+(p.price<=budget?' • ضمن الميزانية':' • أعلى من الميزانية')+'</div><div class="stores">'+storeLink('amazon',p.name)+storeLink('noon',p.name)+'</div></div>';
   }).join('');
