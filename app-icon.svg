@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#087f5b"/><text x="256" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="300" font-weight="700" fill="white">D</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#075c4d"/><stop offset="1" stop-color="#063f3b"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9fff0"/><stop offset="1" stop-color="#17bfa6"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="250" r="158" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="12"/>
+<path d="M156 332V178h93c65 0 111 38 111 96s-46 96-111 96h-93zm57-48h35c34 0 55-18 55-48s-21-48-55-48h-35v96z" fill="#fff"/>
+<path d="M373 104l10 27 27 10-27 10-10 27-10-27-27-10 27-10z" fill="url(#accent)"/>
+<circle cx="126" cy="135" r="10" fill="#a9fff0"/>
+<path d="M130 385l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#17bfa6"/>
+</svg>
