@@ -1,4 +1,4 @@
-const CACHE_NAME='thakiyak-ai-v1';
+const CACHE_NAME='manara-ai-v2';
 const APP_SHELL=['./','./index.html','./manifest.json','./app-icon.svg','./affiliate-config.js','./catalog.js','./catalog-live.js','./smart-engine.js','./smart-ui.js'];
 const LIVE_SCRIPTS=['affiliate-config.js','catalog.js','catalog-live.js','smart-engine.js','smart-ui.js'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
