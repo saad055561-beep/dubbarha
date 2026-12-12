@@ -1,4 +1,4 @@
-// إعداد روابط الإحالة في دبّرها
+// إعداد روابط الإحالة في منارة AI
 // لا نضع أي رابط إحالة غير معتمد. الروابط الموجودة في links هي روابط شريك معتمدة.
 window.DABBIRHA_AFFILIATE={
   amazon:{enabled:true,name:'أمازون',tag:'dabbirha-21',search:'https://www.amazon.sa/gp/search?tag=dabbirha-21&url=search-alias%3Daps&field-keywords='},
