@@ -1,9 +1,18 @@
+const recentCalls = new Map();
+
 export default async (request) => {
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ error: "METHOD_NOT_ALLOWED" }), {
       status: 405, headers: { "content-type": "application/json; charset=utf-8", "allow": "POST" }
     });
   }
+
+  const ip = request.headers.get("x-nf-client-connection-ip") || "unknown";
+  const now = Date.now();
+  const recent = (recentCalls.get(ip) || []).filter(t => now - t < 60000);
+  if (recent.length >= 8) return new Response(JSON.stringify({ error: "RATE_LIMITED", message: "وصلت للحد المؤقت من الطلبات. حاول بعد دقيقة." }), { status: 429, headers: { "content-type": "application/json; charset=utf-8", "retry-after": "60" } });
+  recent.push(now);
+  recentCalls.set(ip, recent);
 
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
@@ -57,7 +66,7 @@ export default async (request) => {
           "اذكر أن الأسعار استرشادية ما لم يذكر مصدر تحقق حديث في بيانات المنتج.",
           "لا تنفذ شراءً أو دفعاً، ولا تطلب بيانات شخصية أو بنكية."
         ].join("\n"),
-        input: "طلب العميل:\n" + query + "\n\nكتالوج المنتجات المتاح (بيانات مرجعية فقط):\n" + JSON.stringify(products)
+        input: [...history, { role: "user", content: "طلب العميل الحالي:\\n" + query + "\\n\\nكتالوج المنتجات المتاح (بيانات مرجعية فقط):\\n" + JSON.stringify(products) }]
       })
     });
 
