@@ -1,4 +1,4 @@
-// واجهة الذكاء في ذكيّك AI: توصية + مقارنة + روابط المتاجر + مشاركة النتيجة
+// واجهة الذكاء في منارة AI: توصية + مقارنة + روابط المتاجر + مشاركة النتيجة
 (function(){
 const labels={gaming:'ألعاب وأداء',camera:'تصوير',work:'عمل ودراسة',battery:'بطارية',cheap:'اقتصادي',premium:'جودة أعلى',value:'قيمة مقابل السعر'};
 const extra=[
@@ -29,8 +29,8 @@ function shareResult(){
  const input=document.getElementById('q');
  const raw=(input&&input.value?input.value:'').trim() || (typeof prefs!=='undefined'&&prefs.query?prefs.query:'').trim();
  const url=new URL(location.href); url.search=''; if(raw)url.searchParams.set('q',raw);
- const text='شوف اختياري من ذكيّك AI 🏆\n'+(raw?'طلب: '+raw+'\n':'')+url.toString();
- if(navigator.share){navigator.share({title:'ترشيح ذكيّك AI',text:'ترشيح ذكي حسب الميزانية والاستخدام',url:url.toString()}).catch(()=>{});return;}
+ const text='شوف اختياري من منارة AI 🏆\n'+(raw?'طلب: '+raw+'\n':'')+url.toString();
+ if(navigator.share){navigator.share({title:'ترشيح منارة AI',text:'ترشيح ذكي حسب الميزانية والاستخدام',url:url.toString()}).catch(()=>{});return;}
  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('تم نسخ رابط النتيجة للمشاركة 📋')).catch(()=>prompt('انسخ الرابط للمشاركة:',url.toString()));return;}
  prompt('انسخ الرابط للمشاركة:',url.toString());
 }
@@ -41,7 +41,7 @@ function addShareButton(list){
  b.id='dab-share-btn';
  b.className='primary';
  b.style.cssText='width:100%;margin:0 0 14px;background:#e6f7f3;color:#075c4d;font-weight:bold';
- b.textContent='📤 شارك نتيجة ذكيّك AI';
+ b.textContent='📤 شارك نتيجة منارة AI';
  b.onclick=shareResult;
  list.parentNode.insertBefore(b,list);
 }
