@@ -61,6 +61,32 @@ function inferCategory(raw){
  for(const [k,re] of rules)if(re.test(s))return k;
  return null;
 }
+async function askAI(raw,category){
+ const endpoint=String(window.DABBIRHA_AI_ENDPOINT||'').trim().replace(/\/$/,'');
+ if(!endpoint)return;
+ const list=document.getElementById('list');
+ if(!list)return;
+ const box=document.createElement('div');
+ box.className='why';box.id='dab-ai-assistant';
+ box.textContent='🤖 دبّرها الذكية تحلل طلبك الآن...';
+ list.insertBefore(box,list.firstChild);
+ const candidates=products.filter(p=>!category||p.category===category).slice(0,30).map(p=>({
+  name:p.name,category:p.category,price:p.price,rating:p.rating,tags:p.tags||'',useCases:p.useCases||'',
+  priceSource:p.priceSource||'',priceCheckedAt:p.priceCheckedAt||''
+ }));
+ try{
+  const response=await fetch(endpoint+'/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:raw,products:candidates})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'تعذر الاتصال بخدمة الذكاء الاصطناعي.');
+  box.textContent='🤖 تحليل دبّرها الذكية: '+String(data.message||'تم تحليل طلبك.');
+  if(Array.isArray(data.picks)&&data.picks.length){
+   const picks=document.createElement('div');picks.style.cssText='margin-top:8px;padding-top:8px;border-top:1px solid #dce9e3';
+   const title=document.createElement('b');title.textContent='المنتجات التي اختارها الذكاء الاصطناعي:';picks.appendChild(title);
+   data.picks.forEach(p=>{const line=document.createElement('div');line.style.marginTop='6px';line.textContent='• '+String(p.name||'منتج')+' — '+(Number(p.price)||0).toLocaleString()+' ريال';picks.appendChild(line)});
+   box.appendChild(picks);
+  }
+ }catch(error){box.textContent='تعذر الوصول إلى الذكاء الاصطناعي الآن؛ تظهر لك النتائج المحلية. '+String(error.message||'')}
+}
 function runSmart(){
  try{
   const input=document.getElementById('q');
@@ -90,6 +116,7 @@ function runSmart(){
   }).join('');
   addShareButton(list);
   attachClicks(list);
+  askAI(raw,category);
   return true;
  }catch(e){return fallback()}
 }
